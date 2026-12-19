@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Retro Card Studio — Offline Mini-OS Card Maker</title>
+  <link rel="stylesheet" href="studio.css" />
+</head>
+<body>
+  <header class="studio-topbar">
+    <div class="brand-block">
+      <div class="brand-mark" aria-hidden="true">RCS</div>
+      <div>
+        <h1 class="brand-title">Retro Card Studio</h1>
+        <p class="brand-sub">Zero-dependency offline Mini-OS greeting card builder</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="size-badge" id="size-badge" title="Exact size of the exported self-contained HTML file">
+        Est. size: -- KB
+      </div>
+      <div class="viewport-switch" role="group" aria-label="Preview Viewport">
+        <button type="button" class="toggle-btn is-active" id="preview-desktop-btn" aria-pressed="true">Desktop</button>
+        <button type="button" class="toggle-btn" id="preview-mobile-btn" aria-pressed="false">Mobile</button>
+      </div>
+      <button type="button" class="download-btn" id="download-btn">Download Card (.html)</button>
+    </div>
+  </header>
+
+  <main class="studio-workspace">
+    <section class="studio-controls" aria-label="Card Controls">
+      <form id="studio-form" autocomplete="off">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Occasion, Date &amp; Tone</h2>
+            <button type="button" class="preset-btn" id="smart-preset-btn">Smart Preset: Auto-Fill All</button>
+          </div>
+          <div class="field-grid two-col">
+            <label class="field">
+              <span>Occasion</span>
+              <select id="occasion" name="occasion">
+                <option value="birthday">Birthday</option>
+                <option value="best-friend">Best Friend / Appreciation</option>
+                <option value="anniversary">Anniversary</option>
+                <option value="congrats">Congrats</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Card Vibe / Tone</span>
+              <select id="tone" name="tone">
+                <option value="goofy" selected>Goofy / Chaotic Bestie 😂</option>
+                <option value="sweet">Sweet &amp; Wholesome ♡</option>
+              </select>
+            </label>
+          </div>
+          <div class="field-grid two-col">
+            <label class="field">
+              <span>Occasion / Birthday Date</span>
+              <input type="date" id="occasion-date" name="occasionDate" />
+            </label>
+            <div class="field">
+              <span>Desktop Theme</span>
+              <div class="theme-grid" id="theme-grid" role="radiogroup" aria-label="Theme"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>People &amp; Live Global Name Sync</h2>
+            <span class="panel-hint">Syncs across all windows &amp; supports {{name}}, {{sender}}, {{relation}}</span>
+          </div>
+          <div class="field-grid two-col">
+            <label class="field">
+              <span>Recipient Name</span>
+              <input type="text" id="recipient-name" name="recipientName" maxlength="60" placeholder="e.g., Maya" />
+            </label>
+            <label class="field">
+              <span>Sender Name</span>
+              <input type="text" id="sender-name" name="senderName" maxlength="60" placeholder="e.g., Sam" />
+            </label>
+            <label class="field">
+              <span>Pronouns</span>
+              <input type="text" id="pronouns" name="pronouns" maxlength="30" placeholder="e.g., she/her" />
+            </label>
+            <label class="field">
+              <span>Relationship Label</span>
+              <input type="text" id="relationship-label" name="relationshipLabel" maxlength="40" placeholder="e.g., best friend" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Headline</span>
+            <input type="text" id="headline" name="headline" maxlength="100" />
+          </label>
+
+          <label class="field">
+            <span>Main Letter (read_me.txt)</span>
+            <textarea id="main-letter" name="mainLetter" rows="5"></textarea>
+          </label>
+
+          <div class="field-grid two-col">
+            <label class="field">
+              <span>Pinned Sticky Note</span>
+              <textarea id="sticky-note" name="stickyNote" rows="3"></textarea>
+            </label>
+            <label class="field">
+              <span>Secret Wish (final_gift.exe)</span>
+              <textarea id="secret-wish" name="secretWish" rows="3"></textarea>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Time Capsule — Message for Next Year (time_capsule.txt)</span>
+            <textarea id="time-capsule" name="timeCapsule" rows="3"></textarea>
+          </label>
+
+          <label class="field">
+            <span>Status Widget Stat</span>
+            <input type="text" id="status-stat" name="statusStat" maxlength="90" />
+          </label>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Guided 8-Step Transition Messages</h2>
+            <span class="panel-hint">One window per step + Next → flow</span>
+          </div>
+          <div class="field-grid">
+            <label class="field"><span>Step 1 — cake.exe (Candles)</span><input type="text" id="step-1" maxlength="140" /></label>
+            <label class="field"><span>Step 2 — Full-Page Celebration</span><input type="text" id="step-2" maxlength="140" /></label>
+            <label class="field"><span>Step 3 — memories_slideshow.exe</span><input type="text" id="step-3" maxlength="140" /></label>
+            <label class="field"><span>Step 4 — read_me.txt (Letter)</span><input type="text" id="step-4" maxlength="140" /></label>
+            <label class="field"><span>Step 5 — reasons.exe (Compliment Jar)</span><input type="text" id="step-5" maxlength="140" /></label>
+            <label class="field"><span>Step 6 — wishlist.doc (Coupons)</span><input type="text" id="step-6" maxlength="140" /></label>
+            <label class="field"><span>Step 7 — time_capsule.txt</span><input type="text" id="step-7" maxlength="140" /></label>
+            <label class="field"><span>Step 8 — final_gift.exe</span><input type="text" id="step-8" maxlength="140" /></label>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Compliment Jar (reasons.exe)</h2>
+            <button type="button" class="mini-action-btn" id="add-reason-btn">+ Add Reason</button>
+          </div>
+          <div class="wishlist-editor" id="reasons-editor"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Wishlist Coupons (wishlist.doc)</h2>
+            <button type="button" class="mini-action-btn" id="add-wishlist-btn">+ Add Coupon</button>
+          </div>
+          <div class="wishlist-editor" id="wishlist-editor"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Scratch-Off Fortunes (Lucky Ticket)</h2>
+            <button type="button" class="mini-action-btn" id="add-fortune-btn">+ Add Fortune</button>
+          </div>
+          <div class="wishlist-editor" id="fortunes-editor"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Desktop Widgets (Initial Visibility)</h2>
+            <span class="panel-hint">Receiver can toggle any widget via taskbar tray</span>
+          </div>
+          <div class="widget-toggle-grid" id="widget-defaults">
+            <label class="checkbox-row"><input type="checkbox" data-widget-key="sticky" checked /><span>Pinned Sticky Note</span></label>
+            <label class="checkbox-row"><input type="checkbox" data-widget-key="status" checked /><span>Status Card</span></label>
+            <label class="checkbox-row"><input type="checkbox" data-widget-key="calendar" checked /><span>Flip-Calendar</span></label>
+            <label class="checkbox-row"><input type="checkbox" data-widget-key="buddy" checked /><span>Tamagotchi Pet</span></label>
+            <label class="checkbox-row"><input type="checkbox" data-widget-key="scratch" checked /><span>Lucky Scratch Ticket</span></label>
+            <label class="checkbox-row"><input type="checkbox" data-widget-key="remote" checked /><span>Desk Toy Remote</span></label>
+            <label class="checkbox-row"><input type="checkbox" data-widget-key="prank" checked /><span>Prank Sticky Stack</span></label>
+            <label class="checkbox-row"><input type="checkbox" data-widget-key="sketch" /><span>Mini Doodle Pad</span></label>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Prank Sticky Stack (Easter Egg)</h2>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="mini-action-btn" id="add-prank-layer-btn">+ Add Layer</button>
+              <button type="button" class="mini-action-btn" id="reset-prank-btn">Reset Default Memes</button>
+            </div>
+          </div>
+          <label class="checkbox-row">
+            <input type="checkbox" id="prank-enabled" checked />
+            <span>Enable &quot;DO NOT PEEL&quot; Prank Sticky Stack</span>
+          </label>
+          <label class="field">
+            <span>Top Cover Warning Text</span>
+            <input type="text" id="prank-cover" maxlength="80" />
+          </label>
+          <div class="photo-slots" id="prank-layers"></div>
+          <label class="checkbox-row">
+            <input type="checkbox" id="prank-credits" checked />
+            <span>Show Layer 1 in &quot;Meet the Emgineer&quot; credits popup</span>
+          </label>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Unlimited Photo Slideshow</h2>
+            <span class="panel-hint" id="photo-count-badge">0 photos (Canvas JPEG max 900px)</span>
+          </div>
+          <div class="photo-toolbar">
+            <label class="preset-btn photo-multi-label" for="multi-photo-input">
+              + Add More Photos (Multi-Select)
+              <input type="file" id="multi-photo-input" accept="image/*" multiple />
+            </label>
+          </div>
+          <div class="photo-slots" id="photo-slots"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>90s Stereo Soundtrack</h2>
+          </div>
+          <div class="audio-uploader">
+            <label class="file-pick-label" for="audio-input">
+              <span>Upload MP3 / M4A / OGG</span>
+              <input type="file" id="audio-input" accept="audio/mpeg,audio/mp4,audio/ogg,.mp3,.m4a,.ogg" />
+            </label>
+            <div class="audio-meta">
+              <span id="audio-status">No audio uploaded — using gentle Web Audio chord fallback.</span>
+              <button type="button" class="mini-action-btn" id="audio-clear-btn" hidden>Remove Track</button>
+            </div>
+          </div>
+          <label class="checkbox-row">
+            <input type="checkbox" id="crt-start" name="startWithCRT" />
+            <span>Start with Retro CRT Scanlines &amp; Vignette ON</span>
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="radio-filter-start" name="startWithRadioFilter" checked />
+            <span>Start with Old Retro Radio Filter ON (bandpass EQ + warmth + crackle)</span>
+          </label>
+          <label class="field">
+            <span>Default Radio Crackle Level: <strong id="crackle-pct-label">45%</strong></span>
+            <input type="range" id="radio-crackle-default" min="0" max="1" step="0.05" value="0.45" />
+          </label>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Share &amp; Studio Return Link</h2>
+            <span class="panel-hint">Used by "Make one for someone special"</span>
+          </div>
+          <label class="field">
+            <span>Studio URL</span>
+            <input type="text" id="studio-url" name="studioUrl" placeholder="https://your-name.github.io/retro-card-studio/" />
+          </label>
+          <div class="studio-url-hint" id="studio-url-hint" hidden>
+            Heads up: this still points to localhost/127.0.0.1. Swap in your published GitHub Pages URL before sending the final .html file to someone else!
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="studio-preview" aria-label="Live Card Preview">
+      <div class="preview-shell">
+        <div class="preview-bezel-bar">
+          <span class="bezel-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="bezel-label" id="preview-mode-label">Live Preview — Desktop Mini-OS</span>
+          <button type="button" class="mini-action-btn" id="reload-preview-btn">Reload Preview</button>
+        </div>
+        <div class="preview-stage is-desktop" id="preview-stage">
+          <iframe id="preview-frame" title="Retro Card Live Preview" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="prank-assets.js"></script>
+  <script src="themes.js"></script>
+  <script src="card-template.js"></script>
+  <script src="studio.js"></script>
+</body>
+</html>
